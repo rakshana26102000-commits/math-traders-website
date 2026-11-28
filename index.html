@@ -202,6 +202,21 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div style="text-align:center;margin:28px 0 8px">
   <button class="btn" id="seeMoreReviewsBtn" type="button" aria-expanded="false" aria-controls="studentReviewGallery" style="border:0;cursor:pointer">See More Reviews →</button>
 </div>
+
+<!-- WHATSAPP STUDENT FEEDBACK -->
+<div class="wrap">
+  <div class="section-head" style="margin-top:30px">
+    <div class="eyebrow">Student Experiences</div>
+    <h2>WhatsApp Student Feedback</h2>
+    <p>Real feedback shared by Math Traders students.</p>
+  </div>
+
+  <div class="review-gallery" id="whatsappFeedbackGallery">
+    <p>Loading WhatsApp feedback...</p>
+  </div>
+</div>
+<!-- END WHATSAPP STUDENT FEEDBACK -->
+
 <div class="wrap"><div class="review-submit-card">
 <h3>Share Your Learning Experience</h3>
 <p>Have you attended a Math Traders class? Share your feedback with us.</p>
@@ -344,6 +359,82 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   loadNewReviews();
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+
+  const gallery = document.getElementById(
+    "whatsappFeedbackGallery"
+  );
+
+  if (!gallery) return;
+
+  gallery.textContent = "Loading WhatsApp feedback...";
+
+  try {
+
+    const response = await fetch(
+      "/.netlify/functions/whatsapp-feedback",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load photos");
+    }
+
+    const data = await response.json();
+
+    const photos = Array.isArray(data.photos)
+      ? data.photos
+      : [];
+
+    gallery.replaceChildren();
+
+    if (photos.length === 0) {
+      gallery.textContent =
+        "No WhatsApp feedback photos available yet.";
+      return;
+    }
+
+    photos.forEach(function (photo, index) {
+
+      if (!photo.id) return;
+
+      const card = document.createElement("article");
+      card.className = "review-shot";
+
+      const heading = document.createElement("div");
+      heading.className = "review-num";
+      heading.textContent =
+        "WhatsApp Student Feedback " + (index + 1);
+
+      const img = document.createElement("img");
+
+      img.src =
+        "/.netlify/functions/whatsapp-feedback?id=" +
+        encodeURIComponent(photo.id);
+
+      img.alt = heading.textContent;
+      img.loading = "lazy";
+
+      card.appendChild(heading);
+      card.appendChild(img);
+
+      gallery.appendChild(card);
+
+    });
+
+  } catch (error) {
+
+    gallery.textContent =
+      "Unable to load WhatsApp feedback. Please try again later.";
+
+    console.error("WhatsApp feedback error:", error);
+
+  }
+
 });
 </script>
 
