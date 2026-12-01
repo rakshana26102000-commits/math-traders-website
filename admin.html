@@ -111,6 +111,16 @@ header{padding:15px}
     <button class="refresh" id="saveCoursesBtn">SAVE COURSE CHANGES</button>
     <div id="courseMessage" class="message"></div>
   </div>
+  <div class="panel">
+    <strong>Class Duration Settings</strong>
+    <p class="muted">Type any duration you want. Examples: 2 Hours, 1 Day, 3 Days, Weekend Classes.</p>
+    <label for="groupClassDuration">Module 1 — Group Class Duration</label>
+    <input id="groupClassDuration" type="text" maxlength="50" placeholder="Example: 3 Hours">
+    <label for="oneOnOneDuration">Module 2 — One-on-One Session Duration</label>
+    <input id="oneOnOneDuration" type="text" maxlength="50" placeholder="Example: 3 Hours">
+    <button class="refresh" id="saveDurationsBtn" type="button">SAVE CLASS DURATIONS</button>
+    <div id="durationMessage" class="message" role="status"></div>
+  </div>
 </section>
 
 <section class="section" id="topicsSection">
@@ -282,6 +292,10 @@ const response = await fetch("/.netlify/functions/admin-content", {
 
   document.getElementById("topicsInput").value=
    Array.isArray(data.topics)?data.topics.join("\n"):"";
+  document.getElementById("groupClassDuration").value =
+   data.classDurations?.groupClass || "3 Hours";
+  document.getElementById("oneOnOneDuration").value =
+   data.classDurations?.oneOnOne || "3 Hours";
  }catch(error){
   document.getElementById("courseEditor").innerHTML=
    '<p class="empty">Admin content function is not deployed yet.</p>';
@@ -305,6 +319,26 @@ document.getElementById("saveCoursesBtn").addEventListener("click",async()=>{
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||"Save failed");
   message.textContent="Course details saved successfully.";
+ }catch(error){message.textContent=error.message;}
+});
+
+document.getElementById("saveDurationsBtn").addEventListener("click",async()=>{
+ const groupClass=document.getElementById("groupClassDuration").value.trim();
+ const oneOnOne=document.getElementById("oneOnOneDuration").value.trim();
+ const message=document.getElementById("durationMessage");
+ if(!groupClass || !oneOnOne){
+  message.textContent="Please enter a duration for both class types.";
+  return;
+ }
+ try{
+  const response=await fetch("/.netlify/functions/admin-content",{
+   method:"POST",
+   headers:adminHeaders({"Content-Type":"application/json"}),
+   body:JSON.stringify({classDurations:{groupClass,oneOnOne}})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Save failed");
+  message.textContent="Class durations saved successfully. Website display will update automatically.";
  }catch(error){message.textContent=error.message;}
 });
 
