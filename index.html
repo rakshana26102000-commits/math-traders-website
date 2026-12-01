@@ -29,25 +29,6 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 @media(max-width:380px){.review-gallery{grid-template-columns:1fr}.review-shot img{height:260px}}
 
 
-
-/* Math Traders visual showcase: Excel tool + commodity metals */
-.mt-visual-showcase{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:22px;align-items:stretch}
-.mt-excel-visual{border:1px solid #245879;border-radius:15px;padding:14px;background:linear-gradient(145deg,#0c2030,#07111d);overflow:hidden}
-.mt-visual-label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#9dc9e6;font-weight:800;margin-bottom:10px}
-.mt-excel-window{border:1px solid #31536b;border-radius:9px;overflow:hidden;background:#07101a;box-shadow:0 10px 28px #0007}
-.mt-excel-top{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#102b3c;border-bottom:1px solid #24465c}
-.mt-excel-dot{width:7px;height:7px;border-radius:50%;background:#54c7ff}.mt-excel-dot:nth-child(2){background:#e2bd61}.mt-excel-dot:nth-child(3){background:#58c88b}
-.mt-excel-title{margin-left:7px;color:#d9eafa;font-size:10px;font-weight:700}
-.mt-excel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1e3b50;padding:1px}
-.mt-excel-grid span{display:block;min-height:28px;padding:7px 5px;background:#0b1925;color:#bdd0df;font-size:9px;text-align:center}
-.mt-excel-grid span.head{background:#123d56;color:#fff;font-weight:800}.mt-excel-grid span.green{color:#72e2a0;font-weight:800}.mt-excel-grid span.gold{color:#f0cb72;font-weight:800}
-.mt-metal-visuals{display:grid;grid-template-rows:1fr 1fr;gap:10px}
-.mt-metal-card{position:relative;min-height:94px;overflow:hidden;border:1px solid #31485a;border-radius:14px;padding:12px 13px;background:linear-gradient(135deg,#152434,#080e16)}
-.mt-metal-card b{position:relative;z-index:2;display:block;font-size:15px;color:#fff}.mt-metal-card small{position:relative;z-index:2;color:#c4d0dc;font-size:10px}
-.mt-metal-art{position:absolute;right:10px;bottom:8px;width:88px;height:52px;filter:drop-shadow(0 8px 8px #0009)}
-.mt-metal-card.gold-card{background:linear-gradient(135deg,#302615,#0c1118);border-color:#8d6c2c}.mt-metal-card.silver-card{background:linear-gradient(135deg,#25313b,#0c1118);border-color:#71818e}
-@media(max-width:650px){.mt-visual-showcase{grid-template-columns:1fr}.mt-metal-visuals{grid-template-columns:1fr 1fr;grid-template-rows:none}.mt-metal-card{min-height:112px}.mt-metal-art{width:70px;right:5px}}
-
 /* Refreshed Math Traders hero and responsive course highlights */
 .mt-hero-grid{grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}
 .mt-hero-copy{min-width:0}.mt-hero-logo{display:block;width:min(100%,390px);height:auto;max-height:260px;object-fit:contain;object-position:left center;margin:0 0 18px}
@@ -81,6 +62,52 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 #studentReviewGallery .review-shot:nth-of-type(n+5){display:none}
 #studentReviewGallery.show-all .review-shot:nth-of-type(n+5){display:flex}
 
+
+
+/* Premium Math Traders visual refresh: decorative financial and commodity backgrounds */
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:#05080d;
+ background-image:
+  linear-gradient(90deg,rgba(4,9,16,.97) 0%,rgba(4,10,18,.91) 48%,rgba(4,10,18,.70) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Cg fill='none' stroke='%2326a8e8' stroke-opacity='.23' stroke-width='2'%3E%3Cpath d='M0 560L100 520 180 545 270 430 360 455 450 330 540 370 640 250 730 290 830 170 930 205 1030 90 1200 130'/%3E%3Cpath d='M0 610H1200M0 490H1200M0 370H1200M0 250H1200M0 130H1200' stroke-opacity='.09' stroke-dasharray='5 10'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(circle at 82% 28%,rgba(23,126,190,.28),transparent 38%),
+  linear-gradient(135deg,#081421,#05080d 75%);
+ background-size:cover;background-position:center;
+}
+.hero:after{content:"";position:absolute;z-index:-1;right:-90px;top:12%;width:420px;height:420px;border:1px solid rgba(217,180,90,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(217,180,90,.025),0 0 0 75px rgba(88,185,255,.025);pointer-events:none}
+#about,.about{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-image:linear-gradient(90deg,rgba(6,13,21,.97),rgba(6,13,21,.90)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'%3E%3Cg opacity='.22'%3E%3Cpath fill='%23d9b45a' d='M620 140h115v270H620zM755 190h90v220h-90z'/%3E%3Cpath fill='%23b8c5d1' d='M480 220h105v190H480z'/%3E%3Cpath fill='%23f1d58a' d='M620 140l58-42 57 42zM755 190l45-35 45 35z'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:cover;background-position:right center;
+}
+#courses{
+ position:relative;isolation:isolate;overflow:hidden;
+ background-image:linear-gradient(180deg,rgba(5,9,15,.94),rgba(5,9,15,.98)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='500' viewBox='0 0 1000 500'%3E%3Cg fill='none' stroke='%23d9b45a' stroke-opacity='.16'%3E%3Cpath stroke-width='2' d='M0 420L160 360 300 390 450 260 590 300 740 150 1000 190'/%3E%3Cpath stroke-width='1' stroke-dasharray='6 10' d='M0 100H1000M0 200H1000M0 300H1000M0 400H1000'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:cover;background-position:center;
+}
+#reviews{
+ background-image:linear-gradient(180deg,rgba(5,10,16,.96),rgba(5,10,16,.98)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500' viewBox='0 0 900 500'%3E%3Cg fill='none' stroke='%2326a8e8' stroke-opacity='.12'%3E%3Cpath stroke-width='2' d='M0 390L120 330 220 355 330 250 430 280 550 180 660 210 780 100 900 130'/%3E%3Cpath stroke-dasharray='4 9' d='M0 100H900M0 200H900M0 300H900M0 400H900'/%3E%3C/g%3E%3C/svg%3E")!important;
+ background-size:cover;background-position:center;
+}
+#registration,.cta{
+ background-image:linear-gradient(120deg,rgba(5,17,28,.96),rgba(7,14,23,.95)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420'%3E%3Ccircle cx='720' cy='210' r='145' fill='none' stroke='%23d9b45a' stroke-opacity='.22' stroke-width='2'/%3E%3Ccircle cx='720' cy='210' r='108' fill='none' stroke='%2358b9ff' stroke-opacity='.16'/%3E%3Cpath d='M0 350L140 300 260 320 390 210 510 245 620 150 900 180' fill='none' stroke='%2358b9ff' stroke-opacity='.18' stroke-width='2'/%3E%3C/svg%3E");
+ background-size:cover;background-position:center;
+}
+/* Keep foreground panels crisp over the decorative backgrounds */
+.hero-card,.card,.review,.review-shot,.review-submit-card,.mt-course-chip{backdrop-filter:blur(8px)}
+/* Feedback gallery is intentionally image-first, without numbered captions */
+.review-shot .review-num{display:none!important}
+@media(max-width:700px){
+ .hero{background-position:58% center}
+ #about,.about,#courses,#reviews,#registration{background-position:center;background-size:cover}
+ .hero:after{width:250px;height:250px;right:-120px;top:8%}
+}
+
 </style>
 </head>
 <body>
@@ -98,10 +125,7 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="mt-benefits"><div><b>Math-Based</b><span>Trading Method</span></div><div><b>Simple Excel Tool</b><span>Practical learning support</span></div><div><b>No Indicators</b><span>Numbers-focused approach</span></div><div><b>No Candlestick Patterns</b><span>Learn through calculations</span></div></div>
 <div class="actions"><a class="btn" href="#registration">Student Registration</a><a class="btn outline" href="https://www.youtube.com/@mathtraders_Officals" rel="noopener" target="_blank">Watch Our YouTube</a></div>
 </div>
-<div class="hero-card mt-dashboard"><div class="eyebrow">Excel-Based Math Trading System</div><div class="number">Entry · Target · Stop Loss</div><small>Explore how numbers and an Excel-based model are used as part of the learning process.</small><div class="mt-visual-showcase" aria-label="Excel trading tool and commodity metals visual showcase">
-<div class="mt-excel-visual"><div class="mt-visual-label">Excel-powered trading tool</div><div class="mt-excel-window"><div class="mt-excel-top"><i class="mt-excel-dot"></i><i class="mt-excel-dot"></i><i class="mt-excel-dot"></i><span class="mt-excel-title">MATH TRADERS · TRADE PLAN</span></div><div class="mt-excel-grid"><span class="head">CONTRACT</span><span class="head">ENTRY</span><span class="head">TARGET</span><span class="head">STOP LOSS</span><span>GOLD</span><span class="green">Model</span><span class="gold">Planned</span><span>Risk</span><span>SILVER</span><span class="green">Model</span><span class="gold">Planned</span><span>Risk</span><span>NIFTY 50</span><span class="green">Model</span><span class="gold">Planned</span><span>Risk</span></div></div></div>
-<div class="mt-metal-visuals"><div class="mt-metal-card gold-card"><b>GOLD</b><small>Commodity Futures</small><svg class="mt-metal-art" viewBox="0 0 120 70" role="img" aria-label="Illustration of gold bars"><defs><linearGradient id="goldbar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#d9a62e"/><stop offset="1" stop-color="#805315"/></linearGradient></defs><path d="M12 48 28 18h63l17 30-16 14H27z" fill="url(#goldbar)" stroke="#f7d77b" stroke-width="2"/><path d="M28 18 44 34h48L91 18" fill="#f7d56f" opacity=".75"/><path d="M44 34 27 62m65-28 16 14" stroke="#fff0a8" stroke-width="2" opacity=".65"/></svg></div><div class="mt-metal-card silver-card"><b>SILVER</b><small>Commodity Futures</small><svg class="mt-metal-art" viewBox="0 0 120 70" role="img" aria-label="Illustration of silver bars"><defs><linearGradient id="silverbar" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#aebdca"/><stop offset="1" stop-color="#596a79"/></linearGradient></defs><path d="M12 48 28 18h63l17 30-16 14H27z" fill="url(#silverbar)" stroke="#e4edf5" stroke-width="2"/><path d="M28 18 44 34h48L91 18" fill="#f3f7fa" opacity=".8"/><path d="M44 34 27 62m65-28 16 14" stroke="#fff" stroke-width="2" opacity=".7"/></svg></div></div></div>
-<div class="mini"><div><b>NIFTY 50 Options</b><span>Option Buying &amp; Option Selling</span></div><div><b>Learning Support</b><span>Excel tool · Entry · Target · Stop Loss</span></div><div><b>Community</b><span>Lifetime access</span></div></div></div>
+<div class="hero-card mt-dashboard"><div class="eyebrow">Excel-Based Math Trading System</div><div class="number">Entry · Target · Stop Loss</div><small>Explore how numbers and an Excel-based model are used as part of the learning process.</small><div class="mt-dashboard-table"><div><b>ENTRY</b><b>TARGET</b><b>STOP LOSS</b></div><div><span>Model-based</span><span>Planned levels</span><span>Risk control</span></div></div><div class="mini"><div><b>Commodity Futures</b><span>Gold &amp; Silver</span></div><div><b>NIFTY50 Options</b><span>Buying &amp; Selling</span></div><div><b>Learning Support</b><span>Excel tool</span></div><div><b>Community</b><span>Lifetime access</span></div></div></div>
 </div><div class="wrap mt-hero-courses"><div class="mt-course-chip"><b>Commodity Futures</b><span>Gold, GoldM, Goldten, Goldguinea, Goldpetal, Silver, Silverm, Silvermic, Silver100</span></div><div class="mt-course-chip"><b>NIFTY 50</b><span>Option Buying · Option Selling</span></div></div></header>
 <section id="about"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Why Math Traders</div><h2>A simple way to understand trading.</h2><p>Math Traders focuses on making trading concepts easier to study through structured numbers, Excel-based tools and practical examples.</p></div>
