@@ -100,8 +100,8 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section id="courses"><div class="wrap">
 <div class="section-head"><div class="eyebrow">Courses</div><h2>Learn. Practice. Understand.</h2><p>Explore our structured trading education programs and learn through a practical, numbers-focused approach.</p></div>
 <div class="courses">
-<div class="card course"><div class="tag">Module 1</div><h3>Group Class</h3><p>Learn the complete course through a structured 3-hour online group class.</p><h4 id="course-topics" style="margin:18px 0 10px">Course Topics</h4><ul><li>Stock Market Basics</li><li>Trading Types</li><li>Trading Strategies</li><li>Options Basics</li><li>Commodity Basics</li><li>Money Management</li><li>Risk Management</li><li>Trading Psychology</li><li>Wealth Creation</li><li>Order Placing</li><li>System-Based Trading</li><li>Trading Tips</li><li>Rollover</li><li>Doubt Clearing</li></ul><div class="price" style="margin-top:18px">₹6,199/- <span>one-time</span></div><p style="margin-top:8px"><b>3 Hours Online Class</b></p></div>
-<div class="card course"><div class="tag">Module 2</div><h3>One-on-One Session</h3><p>Learn the same complete course through a focused 3-hour online one-on-one session.</p><h4 style="margin:18px 0 10px">Course Topics</h4><ul><li>Stock Market Basics</li><li>Trading Types</li><li>Trading Strategies</li><li>Options Basics</li><li>Commodity Basics</li><li>Money Management</li><li>Risk Management</li><li>Trading Psychology</li><li>Wealth Creation</li><li>Order Placing</li><li>System-Based Trading</li><li>Trading Tips</li><li>Rollover</li><li>Doubt Clearing</li></ul><div class="price" style="margin-top:18px">₹9,000/- <span>one-time</span></div><p style="margin-top:8px"><b>3 Hours Online Class</b></p></div>
+<div class="card course"><div class="tag">Module 1</div><h3>Group Class</h3><p id="groupClassDescription">Learn the complete course through a structured 3-hour online group class.</p><h4 id="course-topics" style="margin:18px 0 10px">Course Topics</h4><ul><li>Stock Market Basics</li><li>Trading Types</li><li>Trading Strategies</li><li>Options Basics</li><li>Commodity Basics</li><li>Money Management</li><li>Risk Management</li><li>Trading Psychology</li><li>Wealth Creation</li><li>Order Placing</li><li>System-Based Trading</li><li>Trading Tips</li><li>Rollover</li><li>Doubt Clearing</li></ul><div class="price" style="margin-top:18px">₹6,199/- <span>one-time</span></div><p style="margin-top:8px"><b id="groupClassDurationDisplay">3 Hours Online Class</b></p></div>
+<div class="card course"><div class="tag">Module 2</div><h3>One-on-One Session</h3><p id="oneOnOneDescription">Learn the same complete course through a focused 3-hour online one-on-one session.</p><h4 style="margin:18px 0 10px">Course Topics</h4><ul><li>Stock Market Basics</li><li>Trading Types</li><li>Trading Strategies</li><li>Options Basics</li><li>Commodity Basics</li><li>Money Management</li><li>Risk Management</li><li>Trading Psychology</li><li>Wealth Creation</li><li>Order Placing</li><li>System-Based Trading</li><li>Trading Tips</li><li>Rollover</li><li>Doubt Clearing</li></ul><div class="price" style="margin-top:18px">₹9,000/- <span>one-time</span></div><p style="margin-top:8px"><b id="oneOnOneDurationDisplay">3 Hours Online Class</b></p></div>
 </div>
 <div class="card" style="margin-top:20px"><h3>Course Access</h3><div class="grid3"><p>✓ Lifetime Community Access</p><p>✓ Free Future Tool Updates &amp; Developments</p><p>✓ Free Excel Tool</p><p>✓ 45 Days Recording Access</p><p>✓ Same Complete Course Topics for Both Options</p></div><p style="margin:12px 0 0;color:var(--muted);font-weight:600">All five Course Access benefits above are included with both Module 1 — Group Class (₹6,199) and Module 2 — One-on-One Session (₹9,000).</p></div>
 </div></section>
@@ -262,6 +262,23 @@ footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  // Read public class-duration labels. Admin-only course editing remains protected.
+  fetch('/.netlify/functions/admin-content', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error('Could not load class durations'); return response.json(); })
+    .then(data => {
+      const durations = data.classDurations || {};
+      const group = typeof durations.groupClass === 'string' && durations.groupClass.trim() ? durations.groupClass.trim() : '3 Hours';
+      const one = typeof durations.oneOnOne === 'string' && durations.oneOnOne.trim() ? durations.oneOnOne.trim() : '3 Hours';
+      const groupDisplay = document.getElementById('groupClassDurationDisplay');
+      const oneDisplay = document.getElementById('oneOnOneDurationDisplay');
+      const groupDescription = document.getElementById('groupClassDescription');
+      const oneDescription = document.getElementById('oneOnOneDescription');
+      if (groupDisplay) groupDisplay.textContent = group + ' Online Class';
+      if (oneDisplay) oneDisplay.textContent = one + ' Online Class';
+      if (groupDescription) groupDescription.textContent = 'Learn the complete course through a structured ' + group + ' online group class.';
+      if (oneDescription) oneDescription.textContent = 'Learn the same complete course through a focused ' + one + ' online one-on-one session.';
+    })
+    .catch(() => { /* Keep the existing 3 Hours text as a safe fallback. */ });
   const gallery = document.getElementById('studentReviewGallery');
   const moreButton = document.getElementById('seeMoreReviewsBtn');
   const reviewForm = document.getElementById('studentReviewForm');
