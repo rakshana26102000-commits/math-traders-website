@@ -1,4 +1,3 @@
-
 import { getStore } from "@netlify/blobs";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -32,46 +31,26 @@ const defaultCourses = [
 ];
 
 const defaultTopics = [
-  "Stock Market Basics",
-  "Trading Types",
-  "Trading Strategy",
-  "Option Basics",
-  "Commodity Basics",
-  "Money Management",
-  "Risk Management",
-  "Trading Psychology",
-  "Wealth Creation",
-  "Order Placing",
-  "System Based Trading",
-  "Trading Tips",
-  "Rollover",
-  "Doubt Clearing"
+  "Stock Market Basics", "Trading Types", "Trading Strategy", "Option Basics",
+  "Commodity Basics", "Money Management", "Risk Management", "Trading Psychology",
+  "Wealth Creation", "Order Placing", "System Based Trading", "Trading Tips",
+  "Rollover", "Doubt Clearing"
 ];
+
+const defaultClassDurations = { groupClass: "3 Hours", oneOnOne: "3 Hours" };
 
 function verifyAdminToken(token) {
   try {
     const secret = process.env.ADMIN_TOKEN_SECRET;
     if (!secret || !token) return false;
-
     const parts = token.split(".");
     if (parts.length !== 2) return false;
-
     const [payload, signature] = parts;
-    const expected = createHmac("sha256", secret)
-      .update(payload)
-      .digest("base64url");
-
+    const expected = createHmac("sha256", secret).update(payload).digest("base64url");
     const a = Buffer.from(signature);
     const b = Buffer.from(expected);
-
-    if (a.length !== b.length || !timingSafeEqual(a, b)) {
-      return false;
-    }
-
-    const data = JSON.parse(
-      Buffer.from(payload, "base64url").toString("utf8")
-    );
-
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return false;
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
     return data.role === "admin" && data.exp > Date.now();
   } catch {
     return false;
@@ -80,14 +59,15 @@ function verifyAdminToken(token) {
 
 async function getContent() {
   const saved = await store.get("content", { type: "json" });
-
   return {
-    courses: Array.isArray(saved?.courses)
-      ? saved.courses
-      : defaultCourses,
-    topics: Array.isArray(saved?.topics)
-      ? saved.topics
-      : defaultTopics
+    courses: Array.isArray(saved?.courses) ? saved.courses : defaultCourses,
+    topics: Array.isArray(saved?.topics) ? saved.topics : defaultTopics,
+    classDurations: {
+      groupClass: typeof saved?.classDurations?.groupClass === "string" && saved.classDurations.groupClass.trim()
+        ? saved.classDurations.groupClass : defaultClassDurations.groupClass,
+      oneOnOne: typeof saved?.classDurations?.oneOnOne === "string" && saved.classDurations.oneOnOne.trim()
+        ? saved.classDurations.oneOnOne : defaultClassDurations.oneOnOne
+    }
   };
 }
 
@@ -98,39 +78,31 @@ export default async function (request) {
     }
 
     const authorization = request.headers.get("authorization") || "";
-    const token = authorization.startsWith("Bearer ")
-      ? authorization.slice(7)
-      : "";
+    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+    const isAdmin = verifyAdminToken(token);
 
-    if (!verifyAdminToken(token)) {
+    // Public website can read only the two display strings; all editing remains admin-authenticated.
+    if (request.method === "GET" && !isAdmin) {
+      const content = await getContent();
+      return json({ classDurations: content.classDurations });
+    }
+
+    if (!isAdmin) {
       return json({ error: "Unauthorized. Please login again." }, 401);
     }
 
-    if (request.method === "GET") {
-      return json(await getContent());
-    }
+    if (request.method === "GET") return json(await getContent());
 
     let body;
-    try {
-      body = await request.json();
-    } catch {
-      return json({ error: "Invalid JSON request" }, 400);
-    }
+    try { body = await request.json(); }
+    catch { return json({ error: "Invalid JSON request" }, 400); }
 
     const current = await getContent();
 
     if (Array.isArray(body.courses)) {
-      if (
-        body.courses.length !== 3 ||
-        body.courses.some(course =>
-          typeof course.title !== "string" ||
-          typeof course.subtitle !== "string" ||
-          typeof course.details !== "string"
-        )
-      ) {
-        return json({ error: "Please provide all three valid courses." }, 400);
-      }
-
+      if (body.courses.length !== 3 || body.courses.some(course =>
+        typeof course.title !== "string" || typeof course.subtitle !== "string" || typeof course.details !== "string"
+      )) return json({ error: "Please provide all three valid courses." }, 400);
       current.courses = body.courses.map(course => ({
         title: course.title.trim().slice(0, 100),
         subtitle: course.subtitle.trim().slice(0, 180),
@@ -139,24 +111,30 @@ export default async function (request) {
     }
 
     if (Array.isArray(body.topics)) {
-      if (
-        body.topics.length > 100 ||
-        body.topics.some(topic => typeof topic !== "string")
-      ) {
+      if (body.topics.length > 100 || body.topics.some(topic => typeof topic !== "string")) {
         return json({ error: "Invalid course topics." }, 400);
       }
-
-      current.topics = body.topics
-        .map(topic => topic.trim().slice(0, 150))
-        .filter(Boolean);
+      current.topics = body.topics.map(topic => topic.trim().slice(0, 150)).filter(Boolean);
     }
 
-    if (!Array.isArray(body.courses) && !Array.isArray(body.topics)) {
+    if (body.classDurations !== undefined) {
+      const durations = body.classDurations;
+      if (!durations || typeof durations.groupClass !== "string" || typeof durations.oneOnOne !== "string") {
+        return json({ error: "Please provide both class durations as text." }, 400);
+      }
+      const groupClass = durations.groupClass.trim();
+      const oneOnOne = durations.oneOnOne.trim();
+      if (!groupClass || !oneOnOne || groupClass.length > 50 || oneOnOne.length > 50) {
+        return json({ error: "Both durations are required and must be 50 characters or fewer." }, 400);
+      }
+      current.classDurations = { groupClass, oneOnOne };
+    }
+
+    if (!Array.isArray(body.courses) && !Array.isArray(body.topics) && body.classDurations === undefined) {
       return json({ error: "No valid content supplied." }, 400);
     }
 
     await store.setJSON("content", current);
-
     return json({ ok: true, message: "Content saved successfully." });
   } catch (error) {
     return json({ error: "Server error. Please try again." }, 500);
